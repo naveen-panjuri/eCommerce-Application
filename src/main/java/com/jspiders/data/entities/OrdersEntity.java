@@ -1,23 +1,29 @@
 package com.jspiders.data.entities;
 
+
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "orders")
 public class OrdersEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long orderId;
+    private long id;
     private double price;
-    private int quantity;
+    private int qty;
 
-    @OneToOne(cascade = CascadeType.ALL,fetch = FetchType.EAGER)
-    @JoinColumn(referencedColumnName = "id",name = "shipping_address_id")
+    @OneToOne(cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    @JoinColumn(name = "shipping_address_id",referencedColumnName = "id")
     private ShippingAddressEntity shippingAddress;
 
-    public long getOrderId() {
-        return orderId;
+    @OneToMany(mappedBy = "orders",cascade = CascadeType.ALL,orphanRemoval = true)
+    private List<OrderItemsEntity> orderItems = new ArrayList<>();
+
+    public long getId() {
+        return id;
     }
 
     public double getPrice() {
@@ -28,12 +34,12 @@ public class OrdersEntity {
         this.price = price;
     }
 
-    public int getQuantity() {
-        return quantity;
+    public int getQty() {
+        return qty;
     }
 
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
+    public void setQty(int qty) {
+        this.qty = qty;
     }
 
     public ShippingAddressEntity getShippingAddress() {
@@ -44,13 +50,22 @@ public class OrdersEntity {
         this.shippingAddress = shippingAddress;
     }
 
+    public void addOrderItem(OrderItemsEntity orderItemsEntity){
+        orderItems.add(orderItemsEntity);
+        orderItemsEntity.setOrders(this);//link orderItem to OrderEntity
+    }
+
+    public List<OrderItemsEntity> getOrderItems() {
+        return orderItems;
+    }
+
     @Override
     public String toString() {
-        return "OrdersEntity{" +
-                "orderId=" + orderId +
+        return "OrdersEntity: " +
+                "id=" + id +
                 ", price=" + price +
-                ", quantity=" + quantity +
+                ", qty=" + qty +
                 ", shippingAddress=" + shippingAddress +
-                '}';
+                ", orderItems=" + orderItems;
     }
 }
