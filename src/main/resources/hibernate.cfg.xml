@@ -6,7 +6,7 @@
         <property name="jakarta.persistence.jdbc.driver">com.mysql.cj.jdbc.Driver</property>
         <property name="jakarta.persistence.jdbc.url">jdbc:mysql://localhost:3306/ecommerce</property>
         <property name="jakarta.persistence.jdbc.user">root</property>
-        <property name="jakarta.persistence.jdbc.password">TIGER</property>
+        <property name="jakarta.persistence.jdbc.password">*****</property>
 
         <!-- Hibernate options -->
         <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>

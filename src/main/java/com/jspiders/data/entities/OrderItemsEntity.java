@@ -14,9 +14,11 @@ public class OrderItemsEntity {
         @ManyToOne
         @JoinColumn(name = "order_id",referencedColumnName = "id")
         private OrdersEntity orders;
+
         public long getId() {
             return id;
         }
+
         public String getName() {
             return name;
         }
