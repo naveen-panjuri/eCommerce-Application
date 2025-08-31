@@ -6,6 +6,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "product")
+@NamedQuery(name="findProductByName",query = "FROM ProductEntity p where p.name=:name")
 public class ProductEntity {
 
         @Id
